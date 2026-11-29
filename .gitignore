@@ -1,0 +1,20 @@
+# Local runtime and personal machine state
+**/logs/
+*.log
+Baseline.txt
+previous-geometry.txt
+capture-*.txt
+plan-*.txt
+launch.lock
+stop-expansion.flag
+launcher-settings.previous.ini
+__pycache__/
+*.pyc
+.vs/
+build/
+.env
+*.user
+# Build outputs require distribution review
+*.dll
+*.exe
+*.zip
