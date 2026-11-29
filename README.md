@@ -1,17 +1,75 @@
 # AdaptiveFOV — Pimax
 
-Experimental PCVR field-of-view expansion for sim racing using progressive horizontal peripheral compression and independent focus/peripheral rendering.
+**More virtual peripheral vision. Protected central detail. Same headset optics.**
 
-## Status
+Experimental PCVR rendering research for sim racing, developed initially for Assetto Corsa EVO and the Pimax Crystal Super using native OpenXR.
 
-Documentation preview; latest source package pending upload and licence review.
+![Conceptual comparison of native and expanded virtual field of view](images/fov-mapping.svg)
 
-Initial developer testing: Pimax Crystal Super 57 PPD, RTX 5080, Assetto Corsa EVO, native Pimax OpenXR. Reported working configuration: 155° virtual FOV, 60° protected centre, 40% outer scale, 93% game resolution.
+## What is AdaptiveFOV?
 
-Changing baseline resolution or focus/peripheral settings has triggered low-resolution fallback. Other headsets and games are untested. Physical optical FOV is unchanged; peripheral geometry and motion cues are distorted. No performance or compatibility guarantee.
+Most headsets have a fixed physical optical field of view. AdaptiveFOV explores a different approach: render a wider virtual scene and progressively compress the additional horizontal scenery towards the edges of the existing viewport, rather than uniformly zooming out.
 
-## Credits
+The objective is to retain central angular geometry and detail while increasing peripheral awareness. Independent focus and outer rendering aim to manage the extra GPU cost. Optional horizontal gaze following moves the protected band and replay focus together.
 
-Built upon [Sim-QVFR](https://github.com/Williem3/Sim-QVFR) by Williem3. Upstream and third-party licence terms apply; verify before redistribution.
+This does **not** increase physical optical FOV. Peripheral distortion is intentional; central visual equivalence, performance and comfort are not guaranteed.
 
-Start with stationary, seated, offline testing. Stop on discomfort, double vision or unstable imagery.
+## Current release status
+
+| Item | Status |
+| --- | --- |
+| Windows FixedCoverage RC | Developer-tested local package; public download pending |
+| Configuration and setup documentation | Available |
+| AI adaptation prompt | Available |
+| Complete modified C++ rendering source / patch | Not yet published |
+
+The supplied package includes a compiled launcher and layer DLL, Python configuration utilities, PowerShell scripts and licence files. It does not contain the complete modified native rendering source. Binary publication is pending a dependency, privacy and redistribution review. Do not treat this repository as an installable release yet.
+
+## Initial developer testing
+
+| Hardware / setting | Reported configuration |
+| --- | --- |
+| Headset | Pimax Crystal Super 57 PPD |
+| GPU | NVIDIA RTX 5080 |
+| Game | Assetto Corsa EVO |
+| Runtime | Native Pimax OpenXR |
+| Virtual horizontal FOV | 155° |
+| Protected centre | 60° |
+| Outer render scale | 40% |
+| Game resolution | 93% |
+
+This is one developer's reported working configuration, not a benchmark or universal recommendation. The package documentation gives 145° / 60° / 40% as its reference practice preset.
+
+## Controls
+
+| Control | Meaning |
+| --- | --- |
+| Virtual horizontal FOV (110–179° in UI) | Requested total virtual scene coverage; geometry and texture limits apply |
+| Protected centre (40–80°) | Intended angular width of protected central region |
+| Outer render scale (10–100%) | Resolution scale of the surrounding render |
+| Follow horizontal eye gaze | Optional moving protected band |
+
+The latest packaged launcher captures a fresh native calibration before expanded launch. Settings apply at launch; close EVO before changing them. A missed focus render can cause the entire scene to display at the outer scale. No particular minimum stable outer percentage has been established for 155°.
+
+## Getting started
+
+- [Quick start and rollback](QUICK_START.md)
+- [How it works: technical architecture](TECHNICAL.md)
+- [Troubleshooting and known issues](TROUBLESHOOTING.md)
+- [Compatibility](COMPATIBILITY.md)
+- [Development history](CHANGELOG.md)
+- [Credits and distribution terms](THIRD_PARTY_NOTICES.md)
+
+### Build or adapt it for your own headset
+
+Read [AI_BUILD_PROMPT.md](AI_BUILD_PROMPT.md). It contains instructions for Codex or another coding agent to inspect the actual source, measure your headset baseline, calculate a compatible profile and validate a build. Complete modified source is required before a native rebuild; the prompt is not a substitute for the missing source.
+
+## Help test and improve the project
+
+When a distributable release becomes available, report reproducible issues via [GitHub Issues](https://github.com/Ayden338/Adaptive-FOV---Pimax/issues). Include headset, GPU, game/runtime version, settings, gaze mode and sanitised diagnostic logs. No other headset or game is currently confirmed supported.
+
+## Credits and safety
+
+Built on [Sim-QVFR by Williem3](https://github.com/Williem3/Sim-QVFR). Required Notice: Copyright (c) 2026 Williem3 (https://github.com/Williem3/Sim-QVFR). Upstream [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) and separate third-party terms apply.
+
+Experimental software. Begin seated, stationary and offline. Stop on discomfort, double vision, nausea or unstable imagery. Do not bypass game-version or other compatibility checks.
