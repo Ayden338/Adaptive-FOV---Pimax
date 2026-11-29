@@ -41,3 +41,13 @@ Before releasing binaries, confirm the original build's SDK configuration and li
 - [ ] Publish source and, when authorised, the matching Windows package and checksum.
 
 The current documentation is not an installable release.
+
+## Follow-up source recovery and SDK verification
+
+The pinned upstream [CMake configuration](https://github.com/Williem3/Sim-QVFR/blob/4aed39bcce6171851a039a7ff29c2e6096a1cde3/CMakeLists.txt#L82-L99) only enables the optional NGX SDK when the SDK header is present and [links its static library conditionally](https://github.com/Williem3/Sim-QVFR/blob/4aed39bcce6171851a039a7ff29c2e6096a1cde3/CMakeLists.txt#L145-L148). The supplied DLL's normal import table lists Windows and DirectX libraries, not an NVIDIA DLL. The message "this build has no NGX SDK (CMake: NGX_SDK_DIR)" is additional evidence consistent with an SDK-free build, but string and import scans do not rule out statically linked code. No binary release is authorised by these checks alone.
+
+The original RC source archive was compared with the current source receipt. The warp header matches exactly. The bridge header, QVFR math header and integration patch hashes differ. The latest gaze headers and gaze patch are not in the old archive. The receipt is a hash inventory, not recoverable source code.
+
+The exact available profile calculator and matching warp header have now been published in [source-preview](source-preview/README.md), and their Git blob hashes were verified against the extracted originals.
+
+To complete the release, obtain the actual modified source tree or exact patches from the developer's Windows workspace, plus the CMake cache, compile definitions and linker inputs (confirm NGX_SDK_DIR is empty and no nvsdk_ngx_s library is linked). Rebuild from that source without the optional restricted SDK, preserve notices, and validate the resulting package. A new binary build must have its own updated receipt and hashes.
