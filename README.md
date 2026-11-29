@@ -59,6 +59,7 @@ The latest packaged launcher captures a fresh native calibration before expanded
 - [Compatibility](COMPATIBILITY.md)
 - [Development history](CHANGELOG.md)
 - [Credits and distribution terms](THIRD_PARTY_NOTICES.md)
+- [Release audit, verified checksums and publication checklist](RELEASE_AUDIT.md)
 
 ### Build or adapt it for your own headset
 
