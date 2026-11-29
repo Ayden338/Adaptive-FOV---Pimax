@@ -9,6 +9,6 @@ Initial developer testing: Pimax Crystal Super 57 PPD, RTX 5080, Assetto Corsa E
 
 Read the Quick Start, Troubleshooting, Compatibility and Third Party Notices documents before use. Begin seated, stationary and offline. Stop on discomfort, double vision or unstable imagery.
 
-The full Windows ZIP is not attached or published yet. Before attaching a public release asset, complete the redistribution and privacy checks in RELEASE_AUDIT.md. Preserve the full licence bundle, use the sanitised distribution package and publish its actual SHA-256 checksum. The complete modified native source is still pending.
+The owner has published a ZIP link in the [V1.2-RC release description](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC). It is not currently listed as a formal release asset. Before attaching a public release asset, complete the redistribution and privacy checks in RELEASE_AUDIT.md. Preserve the full licence bundle, use the sanitised distribution package and publish its actual SHA-256 checksum. The complete modified native source is still pending.
 
 Built upon Sim-QVFR by Williem3. Applicable upstream and third-party terms remain in force.
