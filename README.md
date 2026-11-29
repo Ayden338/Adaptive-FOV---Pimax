@@ -6,6 +6,12 @@ Experimental PCVR rendering research for sim racing, developed initially for Ass
 
 ![Conceptual comparison of native and expanded virtual field of view](images/fov-mapping.svg)
 
+## Download
+
+**[Download the Windows FixedCoverage RC from the release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC)**
+
+The owner has published a ZIP link in the release description. Use that link, not GitHub's automatically generated source-code archives. This is an experimental release candidate; the published archive's contents and checksum have not been independently verified. Read the [quick start](QUICK_START.md) and [release audit](RELEASE_AUDIT.md) first.
+
 ## What is AdaptiveFOV?
 
 Most headsets have a fixed physical optical field of view. AdaptiveFOV explores a different approach: render a wider virtual scene and progressively compress the additional horizontal scenery towards the edges of the existing viewport, rather than uniformly zooming out.
@@ -18,13 +24,13 @@ This does **not** increase physical optical FOV. Peripheral distortion is intent
 
 | Item | Status |
 | --- | --- |
-| Windows FixedCoverage RC | Developer-tested local package; public download pending |
+| Windows FixedCoverage RC | [Owner-published ZIP link](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC) |
 | Configuration and setup documentation | Available |
 | AI adaptation prompt | Available |
 | Offline profile calculator and warp-maths source | [Available as a partial source preview](source-preview/README.md) |
 | Complete modified C++ rendering source / patch | Not yet published |
 
-The supplied package includes a compiled launcher and layer DLL, Python configuration utilities, PowerShell scripts and licence files. It does not contain the complete modified native rendering source. Binary publication is pending a dependency, privacy and redistribution review. Do not treat this repository as an installable release yet.
+The supplied package includes a compiled launcher and layer DLL, Python configuration utilities, PowerShell scripts and licence files. It does not contain the complete modified native rendering source. The owner has published a link to the Windows ZIP. The dependency, privacy and redistribution review remains incomplete; the full native source is still pending.
 
 ## Initial developer testing
 
@@ -69,7 +75,7 @@ Read [AI_BUILD_PROMPT.md](AI_BUILD_PROMPT.md). It contains instructions for Code
 
 ## Help test and improve the project
 
-When a distributable release becomes available, report reproducible issues via [GitHub Issues](https://github.com/Ayden338/Adaptive-FOV---Pimax/issues). Include headset, GPU, game/runtime version, settings, gaze mode and sanitised diagnostic logs. No other headset or game is currently confirmed supported.
+Report reproducible issues via [GitHub Issues](https://github.com/Ayden338/Adaptive-FOV---Pimax/issues). Include headset, GPU, game/runtime version, settings, gaze mode and sanitised diagnostic logs. No other headset or game is currently confirmed supported.
 
 ## Credits and safety
 
