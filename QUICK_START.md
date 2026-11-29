@@ -1,6 +1,6 @@
 # Quick start — FixedCoverage RC (1.2)
 
-> Reference instructions for the locally tested Windows package. The package itself is not yet published here. Do not download arbitrary DLLs claiming to be AdaptiveFOV.
+> Reference instructions for the locally tested Windows package. The owner has linked the Windows ZIP on the [release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC); its published bytes have not been independently verified. Do not download arbitrary DLLs claiming to be AdaptiveFOV.
 
 ## Requirements
 
@@ -9,7 +9,7 @@
 - The supported Assetto Corsa EVO executable. Run.ps1 verifies its SHA-256 and refuses unknown builds.
 - Existing compatible OpenXR layers. The current expanded launcher checks the exact order: Sim-QVFR, MLEDOUR FOV crop, DIENERTECH VectorXR, runtime. Do not assume another layer arrangement is compatible.
 
-## When the release becomes available
+## Installation
 
 1. Extract the complete package into a writable folder.
 2. Start Steam and Pimax Play. Close EVO.
