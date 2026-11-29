@@ -1,0 +1,30 @@
+# Quick start — FixedCoverage RC (1.2)
+
+> Reference instructions for the locally tested Windows package. The package itself is not yet published here. Do not download arbitrary DLLs claiming to be AdaptiveFOV.
+
+## Requirements
+
+- Windows, Python 3 with Tk, Steam and Pimax Play.
+- Native Pimax OpenXR selected as the active runtime.
+- The supported Assetto Corsa EVO executable. Run.ps1 verifies its SHA-256 and refuses unknown builds.
+- Existing compatible OpenXR layers. The current expanded launcher checks the exact order: Sim-QVFR, MLEDOUR FOV crop, DIENERTECH VectorXR, runtime. Do not assume another layer arrangement is compatible.
+
+## When the release becomes available
+
+1. Extract the complete package into a writable folder.
+2. Start Steam and Pimax Play. Close EVO.
+3. Open `Adaptive FOV Settings.cmd` as a standard Windows user.
+4. Start with fixed mode and conservative coverage above your measured native FOV. The package's reference practice preset is 145° / 60° / 40%. The developer also reported 155° / 60° / 40% at 93% game resolution on one setup.
+5. Select **Launch EVO with Adaptive FOV**. Wait for the native calibration scene to become stable. The launcher attempts to close that session and then relaunch with the calculated profile; if prompted, close the calibration window normally.
+6. Test seated, stationary and offline. Compare both eyes, central text and track detail, then small head movements. Stop on any discomfort, double vision or unstable image.
+7. Close EVO before adjusting target, protected centre, outer scale, eye-gaze mode or headset/game resolution. Relaunch to calibrate again.
+
+## Optional Pimax Play switch
+
+With EVO closed, run `Register with Pimax.cmd` as administrator. This copies the layer into Program Files and registers an implicit OpenXR API layer in the Windows registry. Reopen the Pimax Play OpenXR API Layers panel and look for Adaptive FOV for EVO. Use the portable settings app to launch the game. If the entry is unavailable, use the portable controls without registration. The integration still requires local verification.
+
+## Return to normal
+
+Use **Launch EVO with Adaptive FOV off** or a normal Steam VR launch. If registered, use `Remove Pimax registration.cmd` as administrator before deleting the extracted folder. Do not edit the game's executable or bypass compatibility checks.
+
+See [Troubleshooting](TROUBLESHOOTING.md) and [Compatibility](COMPATIBILITY.md).
