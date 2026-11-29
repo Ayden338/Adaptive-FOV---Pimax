@@ -21,6 +21,7 @@ This does **not** increase physical optical FOV. Peripheral distortion is intent
 | Windows FixedCoverage RC | Developer-tested local package; public download pending |
 | Configuration and setup documentation | Available |
 | AI adaptation prompt | Available |
+| Offline profile calculator and warp-maths source | [Available as a partial source preview](source-preview/README.md) |
 | Complete modified C++ rendering source / patch | Not yet published |
 
 The supplied package includes a compiled launcher and layer DLL, Python configuration utilities, PowerShell scripts and licence files. It does not contain the complete modified native rendering source. Binary publication is pending a dependency, privacy and redistribution review. Do not treat this repository as an installable release yet.
@@ -60,6 +61,7 @@ The latest packaged launcher captures a fresh native calibration before expanded
 - [Development history](CHANGELOG.md)
 - [Credits and distribution terms](THIRD_PARTY_NOTICES.md)
 - [Release audit, verified checksums and publication checklist](RELEASE_AUDIT.md)
+- [Recovered source components](source-preview/README.md)
 
 ### Build or adapt it for your own headset
 
