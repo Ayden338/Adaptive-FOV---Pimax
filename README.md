@@ -8,9 +8,15 @@ Experimental PCVR rendering research for sim racing, developed initially for Ass
 
 ## Latest build — 1.3 RC3 (30 November 2026)
 
-The latest supplied Windows test package is **AdaptiveFOV-1.3-RC3-Pimax.zip**. See the [RC3 review, verified checksums and outstanding issues](RC3_REVIEW.md). RC3 adds calibrated allowable-value lists, native pixel-grid alignment checks, minimum outer-scale validation, launch evidence, saved practice profiles and optional GPU replay timing. The Windows ZIP still needs to be attached to a new GitHub release; the download below remains version 1.2.
+The latest supplied Windows test package is **AdaptiveFOV-1.3-RC3-Pimax.zip**. See the [RC3 review, verified checksums and outstanding issues](RC3_REVIEW.md). RC3 adds calibrated allowable-value lists, native pixel-grid alignment checks, minimum outer-scale validation, launch evidence, saved practice profiles and optional GPU replay timing. The [1.3 RC3 release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3) is now published. The Windows ZIP is not yet listed as an attachment.
 
-## Download (previous release)
+## Downloads
+
+**[Latest release — AdaptiveFOV 1.3 RC3](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3)**
+
+The release page is live. The Windows package attachment is still pending; GitHub's automatic source archives are not the Windows installer.
+
+### Previous release (1.2)
 
 **[Download the Windows FixedCoverage RC from the release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC)**
 
@@ -28,14 +34,14 @@ This does **not** increase physical optical FOV. Peripheral distortion is intent
 
 | Item | Status |
 | --- | --- |
-| Windows 1.3 RC3 | Reviewed locally; release attachment pending |
+| Windows 1.3 RC3 | [Release page live](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3); ZIP attachment pending |
 | Windows FixedCoverage 1.2 RC | [Owner-published ZIP link](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC) |
 | Configuration and setup documentation | Available |
 | AI adaptation prompt | Available |
 | Offline profile calculator and warp-maths source | [Available as a partial source preview](source-preview/README.md) |
 | Complete modified C++ rendering source / patch | Not yet published |
 
-The supplied package includes a compiled launcher and layer DLL, Python configuration utilities, PowerShell scripts and licence files. It does not contain the complete modified native rendering source. The owner has published a link to the Windows ZIP. The dependency, privacy and redistribution review remains incomplete; the full native source is still pending.
+The supplied package includes a compiled launcher and layer DLL, Python configuration utilities, PowerShell scripts and licence files. It does not contain the complete modified native rendering source. The owner has published a link to the 1.2 Windows ZIP; the 1.3 RC3 release page is live but does not yet list a Windows package. The dependency, privacy and redistribution review remains incomplete; the full native source is still pending.
 
 ## Initial developer testing
 
