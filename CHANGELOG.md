@@ -10,7 +10,7 @@
 - Updated layer DLL, unchanged launcher EXE. The underlying engine receipt remains 1.2-rc.
 - Independent offline package checks completed; real headset tests and performance improvements remain unverified.
 
-See [RC3 package review](RC3_REVIEW.md). Release attachment pending.
+See [RC3 package review](RC3_REVIEW.md). [Release page published](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3); Windows ZIP attachment pending.
 
 ## 1.2 RC — FixedCoverage / horizontal gaze warp package
 
