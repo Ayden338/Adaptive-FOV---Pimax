@@ -1,6 +1,6 @@
 # Quick start — 1.3 RC3 and earlier FixedCoverage RC
 
-> RC3 is the latest supplied package. Its [release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3) is published, but the Windows ZIP attachment is pending. The earlier 1.2 package remains available. The owner has linked the Windows ZIP on the [release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC); its published bytes have not been independently verified. Do not download arbitrary DLLs claiming to be AdaptiveFOV.
+> RC3 is the latest supplied package. Its [release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3) is published with the [Windows ZIP](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/download/V1.3-RC3/AdaptiveFOV-1.3-RC3-Pimax.zip). Its SHA-256 matches the reviewed archive. The earlier 1.2 package remains available. The owner has linked the Windows ZIP on the [release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC); its published bytes have not been independently verified. Do not download arbitrary DLLs claiming to be AdaptiveFOV.
 
 ## Requirements
 
