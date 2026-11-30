@@ -40,4 +40,4 @@ Compiled all three Python files successfully without executing Windows launch or
 
 ## Publication status
 
-RC3 has been supplied for review but its ZIP has not been attached to a GitHub release by this review. The existing 1.2 release remains separate. Full modified native source and exact patch files are still required for reproducibility.
+The [V1.3-RC3 release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3) is now published. At verification, its description was empty and no release assets were listed; the reviewed Windows ZIP is not yet downloadable there. The existing 1.2 release remains separate. Full modified native source and exact patch files are still required for reproducibility.
