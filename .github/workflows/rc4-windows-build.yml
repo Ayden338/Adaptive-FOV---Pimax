@@ -1,0 +1,55 @@
+name: Build AdaptiveFOV RC4 (Windows)
+on:
+  push:
+    branches: [rc4-build]
+    paths: ['RC4-CI-Source.zip']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Extract and restore identical runtime assets
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Expand-Archive -LiteralPath 'RC4-CI-Source.zip' -DestinationPath "$env:RUNNER_TEMP\afov"
+          $src = "$env:RUNNER_TEMP\afov\AdaptiveFOV-RC4-Standalone"
+          $helm = "$src\runtime-template\workspace\bin\helmet"
+          New-Item -ItemType Directory -Force -Path $helm | Out-Null
+          foreach ($name in 'top.png','bottom.png','visor.png') {
+            Copy-Item -LiteralPath "$src\Sim-QVFR-v1.2.4-beta\assets\helmet\$name" -Destination $helm
+          }
+      - name: Compile and test
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $src = "$env:RUNNER_TEMP\afov\AdaptiveFOV-RC4-Standalone"
+          & "$src\Build-RC4.ps1" -OutputDirectory "$env:RUNNER_TEMP\afov\AdaptiveFOV-RC4-Candidate"
+          if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+          $bin = "$env:RUNNER_TEMP\afov\AdaptiveFOV-RC4-Candidate\workspace\bin"
+          foreach ($name in 'sim-qvfr.dll','sim-qvfr-launcher.exe') {
+            if (!(Test-Path -LiteralPath (Join-Path $bin $name))) { throw "Missing binary: $name" }
+          }
+      - name: Upload runtime
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AdaptiveFOV-RC4-Windows-Candidate
+          path: ${{ runner.temp }}/afov/AdaptiveFOV-RC4-Candidate/
+          if-no-files-found: error
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RC4-build-diagnostics
+          path: |
+            ${{ runner.temp }}/afov/AdaptiveFOV-RC4-Standalone/RC4-build-*.log
+            ${{ runner.temp }}/afov/AdaptiveFOV-RC4-Standalone/build-rc4-*/Testing/Temporary/LastTest.log
+            ${{ runner.temp }}/afov/AdaptiveFOV-RC4-Standalone/build-rc4-*/CMakeFiles/CMakeConfigureLog.yaml
+          if-no-files-found: warn
