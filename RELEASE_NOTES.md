@@ -11,7 +11,7 @@ Experimental Windows test package for native Pimax OpenXR and Assetto Corsa EVO.
 
 Start with 145° / 60° / 40%, gaze on, or use the 155° / 40° / 40% fixed reference if permitted by calibration. No guaranteed performance increase or universal compatibility. Read the [quick start](QUICK_START.md) and [RC3 review](RC3_REVIEW.md).
 
-Original supplied ZIP SHA-256: cf8a8043a6c6273a9c20d69acd70da2dadb222e83975c21be5e12487f7f615c7. Verify redistribution and clear local paths before uploading a public package; if repackaged, publish its new checksum. The release page is published, but the ZIP is not yet attached. Preserve all notices; complete modified C++ source remains pending.
+Original supplied ZIP SHA-256: cf8a8043a6c6273a9c20d69acd70da2dadb222e83975c21be5e12487f7f615c7. Verify redistribution and clear local paths before uploading a public package; if repackaged, publish its new checksum. The [Windows ZIP](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/download/V1.3-RC3/AdaptiveFOV-1.3-RC3-Pimax.zip) is now attached and its GitHub-reported digest matches the original supplied ZIP. The GitHub release description remains empty and the pre-release flag is unset. Preserve all notices; complete modified C++ source remains pending.
 
 ---
 
