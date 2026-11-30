@@ -1,3 +1,20 @@
+# AdaptiveFOV 1.3 RC3 — proposed pre-release notes
+
+Suggested tag: V1.3-RC3
+
+Experimental Windows test package for native Pimax OpenXR and Assetto Corsa EVO.
+
+- Calibrated allowable values for virtual FOV, protected centre and outer scale.
+- Improved fixed-coverage pixel-grid alignment and replay-height validation.
+- Fresh native calibration, trial evidence and last-good profile confirmation.
+- Optional GPU replay timings for performance comparisons.
+
+Start with 145° / 60° / 40%, gaze on, or use the 155° / 40° / 40% fixed reference if permitted by calibration. No guaranteed performance increase or universal compatibility. Read the [quick start](QUICK_START.md) and [RC3 review](RC3_REVIEW.md).
+
+Original supplied ZIP SHA-256: cf8a8043a6c6273a9c20d69acd70da2dadb222e83975c21be5e12487f7f615c7. Verify redistribution and clear local paths before uploading a public package; if repackaged, publish its new checksum. The ZIP is not yet attached to a release. Preserve all notices; complete modified C++ source remains pending.
+
+---
+
 # AdaptiveFOV Pimax FixedCoverage RC — proposed release notes
 
 Suggested tag: v1.2-RC
