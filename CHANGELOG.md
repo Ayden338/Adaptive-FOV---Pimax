@@ -1,5 +1,17 @@
 # Development history
 
+## 1.3 RC3 — 30 November 2026
+
+- Calibrated discrete FOV, centre and outer-scale choices (100–179°, 10–100°, 10–100%).
+- Native pixel-grid alignment checks and focus-dependent outer-scale minimum, including rounded height allocation checks.
+- Cached layout calculations, unique per-launch calibration and trial IDs, and workspace launch locking.
+- Practice confirmation after two accepted coverage reports and manual visual inspection; saved profile restoration.
+- Optional GPU replay timings and improved diagnostics.
+- Updated layer DLL, unchanged launcher EXE. The underlying engine receipt remains 1.2-rc.
+- Independent offline package checks completed; real headset tests and performance improvements remain unverified.
+
+See [RC3 package review](RC3_REVIEW.md). Release attachment pending.
+
 ## 1.2 RC — FixedCoverage / horizontal gaze warp package
 
 Based on the supplied local Windows package and build receipt.
