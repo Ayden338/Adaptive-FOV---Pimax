@@ -1,5 +1,7 @@
 # FixedCoverage RC release audit
 
+**Latest package:** see [1.3 RC3 review](RC3_REVIEW.md) for the new ZIP hash, verification results, source limitations and remaining redistribution checks. The historical audit below applies to 1.2.
+
 ## Archive inspected
 
 - User-supplied package: AdaptiveFOV-Pimax-FixedCoverage-RC - fantastic.zip
