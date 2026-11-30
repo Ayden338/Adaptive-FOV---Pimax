@@ -23,6 +23,10 @@ Do not rewrite the game, modify its executable, bypass anti-cheat or unnecessari
 
 The original developer's reported working configuration is Pimax Crystal Super 57 PPD, RTX 5080, Assetto Corsa EVO, native Pimax OpenXR, 155° virtual horizontal FOV, 60° protected centre, 40% outer render scale and 93% game resolution. This is a reference, not a universal configuration.
 
+## RC3 additions
+
+Inspect the newest package's cached calibrated choice enumeration, focus-dependent minimum outer scale, fixed native pixel lattice checks, rounded height allocation, trial evidence and optional GPU replay timing. Do not treat accepted EndFrame coverage as proof of focus replay or visual fidelity. Compare GPU timing and VRAM against the previous release without modifying OFXR. See [RC3 review](RC3_REVIEW.md).
+
 ## Availability
 
 The source package must be present before the prompt can be used to build the programme. This documentation alone is not a buildable release.
