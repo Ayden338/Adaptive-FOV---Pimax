@@ -1,5 +1,9 @@
 # Rendering architecture
 
+## 1.3 RC3 update
+
+The legacy description below documents 1.2; RC3 changes planner domains to 100–179° / 10–100° / 10–100%. It enumerates feasible whole-number values independently for each control with the other settings fixed. The outer scale floor is max(10, ceil(max(horizontal focus density, vertical density)/12)), with additional packed texture and rounded height checks. Fixed mode tests focus alignment against the native pixel grid. The UI caches layout calculations and reports estimated, not measured, texture dimensions. Gaze still requires full internally calibrated vertical coverage. Trial evidence checks accepted EndFrame coverage, not actual focus success. See [RC3 review](RC3_REVIEW.md) for independent checks and limitations.
+
 This describes the inspected FixedCoverage RC package, not a reconstructed or verified C++ implementation.
 
 ## Rendering concept
