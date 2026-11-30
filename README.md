@@ -8,13 +8,17 @@ Experimental PCVR rendering research for sim racing, developed initially for Ass
 
 ## Latest build — 1.3 RC3 (30 November 2026)
 
-The latest supplied Windows test package is **AdaptiveFOV-1.3-RC3-Pimax.zip**. See the [RC3 review, verified checksums and outstanding issues](RC3_REVIEW.md). RC3 adds calibrated allowable-value lists, native pixel-grid alignment checks, minimum outer-scale validation, launch evidence, saved practice profiles and optional GPU replay timing. The [1.3 RC3 release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3) is now published. The Windows ZIP is not yet listed as an attachment.
+The latest supplied Windows test package is **AdaptiveFOV-1.3-RC3-Pimax.zip**. See the [RC3 review, verified checksums and outstanding issues](RC3_REVIEW.md). RC3 adds calibrated allowable-value lists, native pixel-grid alignment checks, minimum outer-scale validation, launch evidence, saved practice profiles and optional GPU replay timing. The [1.3 RC3 release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3) is now published. The Windows ZIP is attached and its SHA-256 matches the reviewed package.
 
 ## Downloads
 
-**[Latest release — AdaptiveFOV 1.3 RC3](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3)**
+**[Download AdaptiveFOV 1.3 RC3 for Windows (ZIP, 15.28 MB)](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/download/V1.3-RC3/AdaptiveFOV-1.3-RC3-Pimax.zip)**
 
-The release page is live. The Windows package attachment is still pending; GitHub's automatic source archives are not the Windows installer.
+[View release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3)
+
+The Windows package is available as a verified release attachment. GitHub's automatic source archives are not the Windows package.
+
+SHA-256: `cf8a8043a6c6273a9c20d69acd70da2dadb222e83975c21be5e12487f7f615c7`
 
 ### Previous release (1.2)
 
@@ -34,14 +38,14 @@ This does **not** increase physical optical FOV. Peripheral distortion is intent
 
 | Item | Status |
 | --- | --- |
-| Windows 1.3 RC3 | [Release page live](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3); ZIP attachment pending |
+| Windows 1.3 RC3 | [Download ZIP](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/download/V1.3-RC3/AdaptiveFOV-1.3-RC3-Pimax.zip); checksum verified |
 | Windows FixedCoverage 1.2 RC | [Owner-published ZIP link](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC) |
 | Configuration and setup documentation | Available |
 | AI adaptation prompt | Available |
 | Offline profile calculator and warp-maths source | [Available as a partial source preview](source-preview/README.md) |
 | Complete modified C++ rendering source / patch | Not yet published |
 
-The supplied package includes a compiled launcher and layer DLL, Python configuration utilities, PowerShell scripts and licence files. It does not contain the complete modified native rendering source. The owner has published a link to the 1.2 Windows ZIP; the 1.3 RC3 release page is live but does not yet list a Windows package. The dependency, privacy and redistribution review remains incomplete; the full native source is still pending.
+The supplied package includes a compiled launcher and layer DLL, Python configuration utilities, PowerShell scripts and licence files. It does not contain the complete modified native rendering source. Both 1.2 and 1.3 RC3 are published; RC3 is the latest reviewed Windows package. The dependency, privacy and redistribution review remains incomplete; the full native source is still pending.
 
 ## Initial developer testing
 
