@@ -6,7 +6,11 @@ Experimental PCVR rendering research for sim racing, developed initially for Ass
 
 ![Conceptual comparison of native and expanded virtual field of view](images/fov-mapping.svg)
 
-## Download
+## Latest build — 1.3 RC3 (30 November 2026)
+
+The latest supplied Windows test package is **AdaptiveFOV-1.3-RC3-Pimax.zip**. See the [RC3 review, verified checksums and outstanding issues](RC3_REVIEW.md). RC3 adds calibrated allowable-value lists, native pixel-grid alignment checks, minimum outer-scale validation, launch evidence, saved practice profiles and optional GPU replay timing. The Windows ZIP still needs to be attached to a new GitHub release; the download below remains version 1.2.
+
+## Download (previous release)
 
 **[Download the Windows FixedCoverage RC from the release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC)**
 
@@ -24,7 +28,8 @@ This does **not** increase physical optical FOV. Peripheral distortion is intent
 
 | Item | Status |
 | --- | --- |
-| Windows FixedCoverage RC | [Owner-published ZIP link](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC) |
+| Windows 1.3 RC3 | Reviewed locally; release attachment pending |
+| Windows FixedCoverage 1.2 RC | [Owner-published ZIP link](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC) |
 | Configuration and setup documentation | Available |
 | AI adaptation prompt | Available |
 | Offline profile calculator and warp-maths source | [Available as a partial source preview](source-preview/README.md) |
@@ -45,18 +50,18 @@ The supplied package includes a compiled launcher and layer DLL, Python configur
 | Outer render scale | 40% |
 | Game resolution | 93% |
 
-This is one developer's reported working configuration, not a benchmark or universal recommendation. The package documentation gives 145° / 60° / 40% as its reference practice preset.
+This is one developer's reported working configuration, not a benchmark or universal recommendation. RC3 starts with 145° / 60° / 40%, gaze on; its saved-reference button selects 155° / 40° / 40%, gaze off. These are distinct from the earlier reported configuration.
 
 ## Controls
 
 | Control | Meaning |
 | --- | --- |
-| Virtual horizontal FOV (110–179° in UI) | Requested total virtual scene coverage; geometry and texture limits apply |
-| Protected centre (40–80°) | Intended angular width of protected central region |
+| Virtual horizontal FOV (100–179° in RC3 UI) | Requested total virtual scene coverage; geometry and texture limits apply |
+| Protected centre (10–100° in RC3) | Intended angular width of protected central region |
 | Outer render scale (10–100%) | Resolution scale of the surrounding render |
 | Follow horizontal eye gaze | Optional moving protected band |
 
-The latest packaged launcher captures a fresh native calibration before expanded launch. Settings apply at launch; close EVO before changing them. A missed focus render can cause the entire scene to display at the outer scale. No particular minimum stable outer percentage has been established for 155°.
+The latest packaged launcher captures a fresh native calibration before expanded launch. Settings apply at launch; close EVO before changing them. A missed focus render can cause the entire scene to display at the outer scale. RC3 calculates a minimum outer scale from the focus density and replay capacity, and enumerates feasible whole-number settings after calibration. These checks do not establish GPU performance or visual stability.
 
 ## Getting started
 
@@ -65,6 +70,7 @@ The latest packaged launcher captures a fresh native calibration before expanded
 - [Troubleshooting and known issues](TROUBLESHOOTING.md)
 - [Compatibility](COMPATIBILITY.md)
 - [Development history](CHANGELOG.md)
+- [1.3 RC3 package review](RC3_REVIEW.md)
 - [Credits and distribution terms](THIRD_PARTY_NOTICES.md)
 - [Release audit, verified checksums and publication checklist](RELEASE_AUDIT.md)
 - [Recovered source components](source-preview/README.md)
