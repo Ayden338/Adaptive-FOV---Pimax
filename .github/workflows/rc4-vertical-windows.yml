@@ -1,0 +1,111 @@
+name: Build RC4 Fixed Vertical Focus (Windows)
+on:
+  push:
+    branches: [rc4-vertical-test]
+    paths: ['AdaptiveFOV_RC4_Fixed_Vertical_Focus_Source.zip']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact source archive
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = 'AdaptiveFOV_RC4_Fixed_Vertical_Focus_Source.zip'
+          $expected = 'ebb359441aa3e45aa1f30ab4481cd5dd9b88e2802afbd671c365256193f47953'
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLower() -ne $expected) { throw 'Wrong source archive; refusing to build' }
+          Expand-Archive -LiteralPath $archive -DestinationPath "$env:RUNNER_TEMP\afov-vertical"
+      - name: Qualify hardware-only test on hosted runner
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $src = "$env:RUNNER_TEMP\afov-vertical\AdaptiveFOV-RC3-Next"
+          @'
+          import hashlib,json,sys
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          receipt=root/'workspace/source-receipt.json'
+          m=json.loads(receipt.read_text(encoding='utf-8-sig'))
+          native=root/'Sim-QVFR-v1.2.4-beta'
+          for rel,digest in m['files'].items():
+              assert hashlib.sha256((native/rel).read_bytes()).hexdigest().lower()==digest.lower(),rel
+          rel='tests/load_test.cpp'
+          p=native/rel
+          old=b'!(desc.Flags & DXGI_ADAPTER_FLAG_SOFTWARE)) {'
+          new=b'!(desc.Flags & DXGI_ADAPTER_FLAG_SOFTWARE) && lstrcmpW(desc.Description, L"Microsoft Basic Render Driver") != 0) {'
+          data=p.read_bytes()
+          assert data.count(old)==1
+          p.write_bytes(data.replace(old,new))
+          m['files'][rel]=hashlib.sha256(p.read_bytes()).hexdigest()
+          receipt.write_text(json.dumps(m,indent=2)+'\n',encoding='utf-8')
+          print('Only hosted GPU counter qualification applied; renderer source unchanged.')
+          '@ | python - $src
+          if ($LASTEXITCODE -ne 0) { throw 'Source verification failed' }
+      - name: Compile and test
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $src = "$env:RUNNER_TEMP\afov-vertical\AdaptiveFOV-RC3-Next"
+          $env:AFOV_SETTINGS_PYTHON = (Get-Command python).Source
+          Start-Transcript -Path "$env:RUNNER_TEMP\afov-vertical\build.log"
+          try {
+            & "$src\Prepare.ps1" -NoScan
+            if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+            foreach ($name in 'sim-qvfr.dll','sim-qvfr-launcher.exe') {
+              if (!(Test-Path -LiteralPath "$src\workspace\bin\$name")) { throw "Missing binary: $name" }
+            }
+            $receipt = "$src\workspace\build-result.json"
+            if (!(Test-Path -LiteralPath $receipt)) { throw 'Missing successful build receipt' }
+            $r = Get-Content -Raw -LiteralPath $receipt | ConvertFrom-Json
+            $r | Add-Member -NotePropertyName ci_test_qualification -NotePropertyValue 'Hosted Microsoft Basic Render Driver live GPU engine counters excluded; physical GPU and headset unverified.'
+            $r | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $receipt -Encoding UTF8
+          } finally { Stop-Transcript }
+      - name: Prepare runnable package
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $src = "$env:RUNNER_TEMP\afov-vertical\AdaptiveFOV-RC3-Next"
+          $out = "$env:RUNNER_TEMP\afov-vertical\package"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          foreach ($item in Get-ChildItem -LiteralPath $src -Force) {
+            if ($item.Name -ne 'workspace') { Copy-Item -LiteralPath $item.FullName -Destination $out -Recurse -Force }
+          }
+          New-Item -ItemType Directory -Force -Path "$out\workspace" | Out-Null
+          foreach ($item in Get-ChildItem -LiteralPath "$src\workspace" -Force) {
+            if ($item.Name -ne 'build-rc4-vertical') { Copy-Item -LiteralPath $item.FullName -Destination "$out\workspace" -Recurse -Force }
+          }
+          Copy-Item -LiteralPath "$env:RUNNER_TEMP\afov-vertical\build.log" -Destination $out
+          @'
+          Compiled Windows RC4 Fixed Vertical Focus test candidate.
+          Extract into a new folder. Python 3 with Tk is required by the existing settings application.
+          Run Adaptive FOV Settings.cmd, not BUILD AND TEST.cmd. Capture a fresh native calibration.
+          Keep the working RC3 installation unchanged. Native Pimax OpenXR and OFXR remain untouched.
+          Hosted Microsoft Basic Render Driver live engine counter test qualified; physical GPU and headset validation outstanding.
+          Defender scan was not run by this workflow. Review build.log and scan locally.
+          Stop if stationary stereo, clarity or recovery checks fail; do not drive until validated.
+          '@ | Set-Content -LiteralPath "$out\COMPILED-READ-ME.txt" -Encoding UTF8
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: AdaptiveFOV-RC4-Fixed-Vertical-Focus-Windows
+          path: ${{ runner.temp }}/afov-vertical/package/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: RC4-vertical-build-diagnostics
+          path: |
+            ${{ runner.temp }}/afov-vertical/build.log
+            ${{ runner.temp }}/afov-vertical/AdaptiveFOV-RC3-Next/workspace/build-rc4-vertical/Testing/Temporary/LastTest.log
+            ${{ runner.temp }}/afov-vertical/AdaptiveFOV-RC3-Next/workspace/build-rc4-vertical/CMakeFiles/CMakeConfigureLog.yaml
+          if-no-files-found: warn
