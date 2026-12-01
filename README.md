@@ -6,25 +6,21 @@ Experimental PCVR rendering research for sim racing, developed initially for Ass
 
 ![Conceptual comparison of native and expanded virtual field of view](images/fov-mapping.svg)
 
-## Latest build — 1.3 RC3 (30 November 2026)
+## Latest build — 1.3 RC5 (1 December 2026)
 
-The latest supplied Windows test package is **AdaptiveFOV-1.3-RC3-Pimax.zip**. See the [RC3 review, verified checksums and outstanding issues](RC3_REVIEW.md). RC3 adds calibrated allowable-value lists, native pixel-grid alignment checks, minimum outer-scale validation, launch evidence, saved practice profiles and optional GPU replay timing. The [1.3 RC3 release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3) is now published. The Windows ZIP is attached and its SHA-256 matches the reviewed package.
+RC5 is an experimental Windows x64 practice build for Pimax OpenXR and Assetto Corsa EVO. It adds adjustable protected height and vertical position, horizontal and vertical feather controls, quadratic or cubic peripheral compression, a fixed gaze comparison mode, and recovery suggestions when a configuration is rejected. The protected band is intended to retain native detail; headset clarity and performance at the new settings still require measurement.
 
 ## Downloads
 
-**[Download AdaptiveFOV 1.3 RC3 for Windows (ZIP, 15.28 MB)](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/download/V1.3-RC3/AdaptiveFOV-1.3-RC3-Pimax.zip)**
+**[Download AdaptiveFOV RC5 for Windows (ZIP, 15.30 MB)](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/download/V1.3-RC5/AdaptiveFOV-RC5-Pimax-Windows.zip)** · [Release notes](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC5) · [RC5 package review](RC5_REVIEW.md)
 
-[View release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3)
+SHA-256: `28e4f3d6e8a1e132c76de651565473904807117c6bf5ac988d98760ba405133f`
 
-The Windows package is available as a verified release attachment. GitHub's automatic source archives are not the Windows package.
+This ZIP is the Windows program. GitHub's automatic source archives are not the Windows build. Extract it into a new writable folder. The release package includes licence notices.
 
-SHA-256: `cf8a8043a6c6273a9c20d69acd70da2dadb222e83975c21be5e12487f7f615c7`
+### Earlier builds
 
-### Previous release (1.2)
-
-**[Download the Windows FixedCoverage RC from the release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC)**
-
-The owner has published a ZIP link in the release description. Use that link, not GitHub's automatically generated source-code archives. This is an experimental release candidate; the published archive's contents and checksum have not been independently verified. Read the [quick start](QUICK_START.md) and [release audit](RELEASE_AUDIT.md) first.
+[RC3 Windows release](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3) · [1.2 FixedCoverage release](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC)
 
 ## What is AdaptiveFOV?
 
@@ -38,14 +34,13 @@ This does **not** increase physical optical FOV. Peripheral distortion is intent
 
 | Item | Status |
 | --- | --- |
-| Windows 1.3 RC3 | [Download ZIP](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/download/V1.3-RC3/AdaptiveFOV-1.3-RC3-Pimax.zip); checksum verified |
-| Windows FixedCoverage 1.2 RC | [Owner-published ZIP link](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC) |
-| Configuration and setup documentation | Available |
-| AI adaptation prompt | Available |
-| Offline profile calculator and warp-maths source | [Available as a partial source preview](source-preview/README.md) |
-| Complete modified C++ rendering source / patch | Not yet published |
+| Windows 1.3 RC5 | [Download ZIP](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/download/V1.3-RC5/AdaptiveFOV-RC5-Pimax-Windows.zip); archive integrity and local SHA-256 checked |
+| Windows 1.3 RC3 | [Previous release](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3) |
+| Configuration and setup documentation | [RC5 quick start](QUICK_START.md) |
+| Offline profile calculator and warp maths source | [Partial source preview](source-preview/README.md) |
+| Complete modified native source | Not published in this repository |
 
-The supplied package includes a compiled launcher and layer DLL, Python configuration utilities, PowerShell scripts and licence files. It does not contain the complete modified native rendering source. Both 1.2 and 1.3 RC3 are published; RC3 is the latest reviewed Windows package. The dependency, privacy and redistribution review remains incomplete; the full native source is still pending.
+The Windows ZIP includes the compiled launcher and layer DLL, Python settings tools, scripts and licences. RC5 remains a release candidate for stationary, offline practice testing. The complete modified native source is not in the GitHub repository.
 
 ## Initial developer testing
 
@@ -60,18 +55,21 @@ The supplied package includes a compiled launcher and layer DLL, Python configur
 | Outer render scale | 40% |
 | Game resolution | 93% |
 
-This is one developer's reported working configuration, not a benchmark or universal recommendation. RC3 starts with 145° / 60° / 40%, gaze on; its saved-reference button selects 155° / 40° / 40%, gaze off. These are distinct from the earlier reported configuration.
+This is one developer's reported working configuration, not a benchmark or universal recommendation. For an RC5 first comparison, use 150° target, 40° protected width, 30% outer scale and fixed gaze. Compare 100% protected height with a separate 60% height run and 10% vertical feather. The 155° / 40° / 40% fixed reference is available in the settings panel.
 
-## Controls
+## RC5 controls
 
 | Control | Meaning |
 | --- | --- |
-| Virtual horizontal FOV (100–179° in RC3 UI) | Requested total virtual scene coverage; geometry and texture limits apply |
-| Protected centre (10–100° in RC3) | Intended angular width of protected central region |
-| Outer render scale (10–100%) | Resolution scale of the surrounding render |
-| Follow horizontal eye gaze | Optional moving protected band |
+| Virtual horizontal FOV | Requested total scene coverage, subject to measured limits |
+| Protected width and height | Native detail region; height can be 60–100% |
+| Vertical position | Moves a reduced height protected band up or down |
+| Outer render scale | Resolution scale of the surrounding image |
+| Horizontal and vertical feather | Blend widths at the protected edges |
+| Quadratic or cubic curve | Peripheral geometric compression shape |
+| Fixed or horizontal gaze | Hold the focus in place or follow eye gaze |
 
-The latest packaged launcher captures a fresh native calibration before expanded launch. Settings apply at launch; close EVO before changing them. A missed focus render can cause the entire scene to display at the outer scale. RC3 calculates a minimum outer scale from the focus density and replay capacity, and enumerates feasible whole-number settings after calibration. These checks do not establish GPU performance or visual stability.
+RC5 checks feasible values after native calibration. The settings panel reports predicted pixel counts and an illustrative RGBA8 colour memory estimate; actual GPU memory and frame pacing must be measured from a live session. Close EVO before changing settings and relaunch to recalibrate.
 
 ## Getting started
 
@@ -80,7 +78,8 @@ The latest packaged launcher captures a fresh native calibration before expanded
 - [Troubleshooting and known issues](TROUBLESHOOTING.md)
 - [Compatibility](COMPATIBILITY.md)
 - [Development history](CHANGELOG.md)
-- [1.3 RC3 package review](RC3_REVIEW.md)
+- [RC5 package review](RC5_REVIEW.md)
+- [Earlier RC3 package review](RC3_REVIEW.md)
 - [Credits and distribution terms](THIRD_PARTY_NOTICES.md)
 - [Release audit, verified checksums and publication checklist](RELEASE_AUDIT.md)
 - [Recovered source components](source-preview/README.md)

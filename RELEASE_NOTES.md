@@ -1,31 +1,13 @@
-# AdaptiveFOV 1.3 RC3 — proposed pre-release notes
+# AdaptiveFOV 1.3 RC5 — Windows practice release
 
-Published tag: [V1.3-RC3](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC3)
+[Release page](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC5) · [Windows ZIP](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/download/V1.3-RC5/AdaptiveFOV-RC5-Pimax-Windows.zip)
 
-Experimental Windows test package for native Pimax OpenXR and Assetto Corsa EVO.
+RC5 adds adjustable protected height and vertical position, independent horizontal and vertical feather, quadratic or cubic geometric compression, fixed or horizontal gaze focus, and configuration recovery suggestions. It retains the two-pass renderer. The protected band is intended to retain native detail; the surrounding image uses one outer render scale.
 
-- Calibrated allowable values for virtual FOV, protected centre and outer scale.
-- Improved fixed-coverage pixel-grid alignment and replay-height validation.
-- Fresh native calibration, trial evidence and last-good profile confirmation.
-- Optional GPU replay timings for performance comparisons.
+For the first comparison use 150° virtual FOV, 40° protected width, 30% outer scale and fixed gaze. Compare 100% protected height at zero position with a separate 60% height and 10% vertical feather run. Use the same car, track, weather, camera and Pimax settings. See the [quick start](QUICK_START.md) before launching.
 
-Start with 145° / 60° / 40%, gaze on, or use the 155° / 40° / 40% fixed reference if permitted by calibration. No guaranteed performance increase or universal compatibility. Read the [quick start](QUICK_START.md) and [RC3 review](RC3_REVIEW.md).
+The settings panel's pixel and RGBA8 colour memory figures are estimates. Actual GPU memory, frame pacing and optional replay GPU timing come from the live log. Windows and D3D12 WARP tests were recorded for this build; RTX 5080 performance, performance against RC3, and headset clarity at the new settings still require measurement.
 
-Original supplied ZIP SHA-256: cf8a8043a6c6273a9c20d69acd70da2dadb222e83975c21be5e12487f7f615c7. Verify redistribution and clear local paths before uploading a public package; if repackaged, publish its new checksum. The [Windows ZIP](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/download/V1.3-RC3/AdaptiveFOV-1.3-RC3-Pimax.zip) is now attached and its GitHub-reported digest matches the original supplied ZIP. The GitHub release description remains empty and the pre-release flag is unset. Preserve all notices; complete modified C++ source remains pending.
+Windows ZIP SHA-256: `28e4f3d6e8a1e132c76de651565473904807117c6bf5ac988d98760ba405133f` (15,304,087 bytes). [RC5 package review](RC5_REVIEW.md) records the local archive check and scope. The complete modified native source is not yet published in this repository. Retain all licence notices.
 
----
-
-# AdaptiveFOV Pimax FixedCoverage RC — proposed release notes
-
-Suggested tag: v1.2-RC
-Release type: experimental pre-release
-
-AdaptiveFOV expands virtual horizontal scene coverage by progressively compressing the peripheral image within the existing optical field of view. This release candidate provides adjustable virtual FOV, protected centre, outer render scale, optional horizontal gaze tracking and launch-time calibration.
-
-Initial developer testing: Pimax Crystal Super 57 PPD, RTX 5080, Assetto Corsa EVO, native Pimax OpenXR. Reported working configuration: 155° / 60° / 40%, game resolution 93%. These are observations, not universal compatibility or performance guarantees.
-
-Read the Quick Start, Troubleshooting, Compatibility and Third Party Notices documents before use. Begin seated, stationary and offline. Stop on discomfort, double vision or unstable imagery.
-
-The owner has published a ZIP link in the [V1.2-RC release description](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.2-RC). It is not currently listed as a formal release asset. Before attaching a public release asset, complete the redistribution and privacy checks in RELEASE_AUDIT.md. Preserve the full licence bundle, use the sanitised distribution package and publish its actual SHA-256 checksum. The complete modified native source is still pending.
-
-Built upon Sim-QVFR by Williem3. Applicable upstream and third-party terms remain in force.
+Experimental stationary, offline diagnostic build for native Pimax OpenXR and a supported Assetto Corsa EVO executable. Stop on discomfort or unstable imagery.

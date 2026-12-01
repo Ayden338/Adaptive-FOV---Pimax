@@ -1,5 +1,7 @@
 # Compatibility
 
+RC5 is a Windows x64, native Pimax OpenXR practice build for a hash-checked Assetto Corsa EVO executable. The new vertical and curve settings have Windows and D3D12 WARP test evidence, but their headset clarity and RTX 5080 frame times remain unmeasured.
+
 | Configuration | Current status |
 | --- | --- |
 | Pimax Crystal Super 57 PPD / RTX 5080 / Assetto Corsa EVO / native Pimax OpenXR | Developer-reported initial practice testing |

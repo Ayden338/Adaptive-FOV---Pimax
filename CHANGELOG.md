@@ -1,5 +1,15 @@
 # Development history
 
+## 1.3 RC5 — 1 December 2026
+
+- Added adjustable protected height (60–100%), vertical position and vertical feather for fixed focus comparisons.
+- Added quadratic and cubic peripheral compression selection, horizontal feather control, and matching focus reconstruction through the blend.
+- Added fixed gaze comparison mode, predicted pixel and illustrative RGBA8 colour memory figures, and configuration recovery suggestions.
+- Added sustained sampled-submission and practice-confirmation checks before saving a profile.
+- Windows and D3D12 WARP test evidence is recorded; RTX 5080 frame times, improvement over RC3 and headset clarity at the new settings remain to be measured.
+
+[RC5 release](https://github.com/Ayden338/Adaptive-FOV---Pimax/releases/tag/V1.3-RC5) · [Package review](RC5_REVIEW.md).
+
 ## 1.3 RC3 — 30 November 2026
 
 - Calibrated discrete FOV, centre and outer-scale choices (100–179°, 10–100°, 10–100%).
